@@ -13,14 +13,14 @@ const KEY = process.env.GOOGLE_PLACES_KEY;
 const PLACE_ID = 'ChIJv-06SXz_UicRYQ3QDlrcLRQ';
 const FICHIER = 'assets/data/avis.json';
 
-if (!KEY) { console.error('Clé manquante : ajoute le secret GOOGLE_PLACES_KEY dans GitHub.'); process.exit(1); }
+if (!KEY) { console.log('::error::Clé manquante : ajoute le secret GOOGLE_PLACES_KEY dans GitHub.'); process.exit(1); }
 
 // --- Appel 1 : avis les plus pertinents (API New) ---
 const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=fr`, {
   headers: { 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' },
 });
 const d = await res.json();
-if (!res.ok) { console.error('Google a refusé la demande :', d.error?.status, d.error?.message); process.exit(1); }
+if (!res.ok) { console.log(`::error::Google a refusé la demande : ${d.error?.status} ${(d.error?.message || '').replace(/\s+/g, ' ')}`); process.exit(1); }
 const pertinents = (d.reviews || []).filter(r => r.text?.text).map(r => ({
   nom: r.authorAttribution?.displayName || 'Client',
   photo: r.authorAttribution?.photoUri || '',

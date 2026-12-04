@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: '0 6 * * 1'   # chaque lundi à 6 h UTC (7 h ou 8 h à Paris)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/maj-avis.mjs', '.github/workflows/avis-google.yml']
 
 permissions:
   contents: write
@@ -15,10 +18,10 @@ jobs:
   avis:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Récupérer les avis
         run: node scripts/maj-avis.mjs
         env:
