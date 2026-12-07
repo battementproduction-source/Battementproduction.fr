@@ -27,6 +27,7 @@
   const main = $('#pj-main');
   function showMain(m, scroll) {
     $('#pj-main-title').textContent = m.title;
+    main.classList.toggle('vertical', !!m.vertical); // vidéo verticale (reel) : lecteur au format 9:16
     if (m.t === 'video') {
       main.innerHTML = `<video src="${encodeURI(m.src)}" poster="${encodeURI(m.thumb || '')}" controls playsinline preload="metadata"></video>
         <button class="pj-bigplay" aria-label="Lire la vidéo">▶</button>`;

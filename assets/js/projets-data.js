@@ -12,6 +12,18 @@ const V = 'assets/images/projects/'; // vidéos des projets
 const G = 'assets/img/galerie/';
 
 const DETAILS = {
+  'diam-ess': {
+    year: '2026',
+    intro: "Accompagnement vidéaste pour l'agence Diam ESS Événementielle : captation d'un de leurs événements et création d'une vidéo pour les réseaux sociaux, pensée pour présenter l'agence et ses services.",
+    role: [
+      { title: 'Captation', items: ["Tournage de l'événement.", 'Interviews et prises de vue des animations (photobooth, décoration, matériel).'] },
+      { title: 'Post-production', items: ['Écriture du script de la vidéo.', 'Montage du reel au format vertical.', 'Motion design 2D et 3D, sous-titres animés.'] },
+    ],
+    media: [
+      { t: 'video', title: 'Reel Diam ESS Événementielle', src: V + 'diam-ess/diam-ess.mp4', thumb: G + 'diam-ess/reel-thumb.jpg', vertical: true },
+    ],
+  },
+
   'cetras': {
     year: '2026',
     intro: "Une publicité pour les lunettes de luminothérapie Cetras, autour d'une promesse simple : bien dormir, ça commence le matin. J'ai tourné et monté le film, en y intégrant de la 3D et du motion design pour mettre le produit en valeur.",

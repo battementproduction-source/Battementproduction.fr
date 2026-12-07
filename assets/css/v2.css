@@ -1211,3 +1211,6 @@ h2 { font-size: clamp(1.9rem, 1.2rem + 2.3vw, 3.2rem); }
 .fx-autre { display: block; width: 100%; max-width: 360px; margin-top: .55rem; padding: .6rem .9rem; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--cream); font: inherit; font-size: .85rem; outline: none; transition: border-color .25s; }
 .fx-autre:focus { border-color: var(--acc); }
 .fx-autre::placeholder { color: var(--muted); }
+
+/* --- Page projet : vidéo verticale (reel) --- */
+.pj-main.vertical { aspect-ratio: 9/16; height: min(80vh, 860px); max-width: 100%; margin-inline: auto; }
