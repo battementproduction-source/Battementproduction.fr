@@ -21,6 +21,7 @@ const DETAILS = {
     ],
     media: [
       { t: 'video', title: 'Reel Diam ESS Événementielle', src: V + 'diam-ess/diam-ess.mp4', thumb: G + 'diam-ess/reel-thumb.jpg', vertical: true },
+      { t: 'link', title: 'Le reel sur Instagram', url: 'https://www.instagram.com/p/Dgk3gQMtRUD/', thumb: G + 'diam-ess/reel-thumb.jpg' },
     ],
   },
 
